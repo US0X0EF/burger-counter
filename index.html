@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برجر كاونتي | Burger County</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0D0D0D;
+      --surface: #161616;
+      --card: #1E1E1E;
+      --gold: #D4A84B;
+      --gold-dim: #9A7A35;
+      --red: #C0392B;
+      --text: #F0EBE0;
+      --muted: #888;
+      --border: #2A2A2A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; right: 0; left: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 32px;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-size: 1.4rem; font-weight: 900; color: var(--gold); letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--text); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: #000;
+      padding: 10px 22px; border-radius: 8px;
+      text-decoration: none; font-weight: 700; font-size: 0.9rem;
+      transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 80%, rgba(212,168,75,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 50% 95%, rgba(192,57,43,0.15) 0%, transparent 60%),
+        var(--bg);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212,168,75,0.12);
+      border: 1px solid rgba(212,168,75,0.3);
+      color: var(--gold);
+      padding: 6px 18px; border-radius: 20px;
+      font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 28px; letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 .highlight { color: var(--gold); }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted); max-width: 480px;
+      line-height: 1.8; margin-bottom: 44px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold); color: #000;
+      padding: 14px 32px; border-radius: 10px;
+      text-decoration: none; font-weight: 800; font-size: 1rem;
+      transition: transform .2s, opacity .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: .9; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+      padding: 14px 32px; border-radius: 10px;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-stats {
+      display: flex; gap: 48px; margin-top: 64px;
+      padding-top: 40px; border-top: 1px solid var(--border);
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 900; color: var(--gold); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    /* SECTION BASE */
+    section { padding: 90px 24px; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.8rem; font-weight: 700; color: var(--gold);
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900; margin-bottom: 12px;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 500px; }
+
+    /* MENU */
+    #menu { max-width: 1100px; }
+    .menu-wrap { max-width: 1100px; margin: 0 auto; padding: 90px 24px; }
+    .menu-wrap .section-label, .menu-wrap .section-title, .menu-wrap .section-sub { text-align: center; margin-left: auto; margin-right: auto; }
+    .menu-tabs {
+      display: flex; gap: 8px; justify-content: center;
+      margin: 40px 0 36px; flex-wrap: wrap;
+    }
+    .tab {
+      padding: 9px 24px; border-radius: 8px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted);
+      cursor: pointer; font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem; font-weight: 600; transition: all .2s;
+    }
+    .tab.active, .tab:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .menu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: transform .25s, border-color .25s;
+    }
+    .menu-card:hover { transform: translateY(-4px); border-color: var(--gold-dim); }
+    .menu-img {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, #1a1a1a, #222);
+    }
+    .menu-body { padding: 18px 20px; }
+    .menu-name { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .menu-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+    .menu-footer { display: flex; justify-content: space-between; align-items: center; }
+    .menu-price { font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+    .menu-price span { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .add-btn {
+      background: var(--gold); color: #000;
+      border: none; border-radius: 8px;
+      padding: 8px 18px; font-family: 'Cairo', sans-serif;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .add-btn:hover { opacity: .85; }
+
+    /* ABOUT */
+    .about-wrap { background: var(--surface); }
+    .about-inner {
+      max-width: 1100px; margin: 0 auto; padding: 90px 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .about-visual {
+      background: linear-gradient(135deg, #1a1a1a, #222);
+      border: 1px solid var(--border);
+      border-radius: 20px; height: 380px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; color: var(--muted); font-size: 0.9rem;
+      position: relative; overflow: hidden;
+    }
+    .about-visual::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+    }
+    .about-visual .icon { font-size: 4rem; }
+    .about-content .section-sub { max-width: 100%; margin-bottom: 28px; }
+    .about-features { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .about-features li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.95rem; color: var(--text);
+    }
+    .feature-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0;
+    }
+
+    /* GALLERY */
+    .gallery-wrap { max-width: 1100px; margin: 0 auto; padding: 90px 24px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px; margin-top: 40px;
+    }
+    .gallery-item {
+      border-radius: 12px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border);
+      aspect-ratio: 1; display: flex; align-items: center;
+      justify-content: center; font-size: 3rem;
+      transition: transform .25s;
+    }
+    .gallery-item:hover { transform: scale(1.02); }
+    .gallery-item.big { grid-column: span 2; aspect-ratio: 2/1; }
+
+    /* WHATSAPP */
+    .wa-wrap {
+      background: linear-gradient(135deg, rgba(212,168,75,0.08), rgba(192,57,43,0.06));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .wa-inner {
+      max-width: 700px; margin: 0 auto; padding: 80px 24px;
+      text-align: center;
+    }
+    .wa-icon { font-size: 3.5rem; margin-bottom: 20px; }
+    .wa-inner .section-title { margin-bottom: 16px; }
+    .wa-inner .section-sub { margin: 0 auto 36px; }
+    .wa-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: #fff;
+      padding: 16px 40px; border-radius: 12px;
+      text-decoration: none; font-weight: 800; font-size: 1.05rem;
+      transition: transform .2s, opacity .2s;
+    }
+    .wa-btn:hover { transform: translateY(-2px); opacity: .9; }
+
+    /* FOOTER */
+    footer {
+      background: #080808; border-top: 1px solid var(--border);
+      padding: 48px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo { font-size: 1.3rem; font-weight: 900; color: var(--gold); }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { color: var(--muted); font-size: 0.8rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 14px 18px; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 28px; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-visual { height: 240px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.big { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">برجر <span>كاونتي</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">المنيو</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#gallery">صورنا</a></li>
+    <li><a href="#order">التواصل</a></li>
+  </ul>
+  <a href="https://wa.me/966500000000" class="nav-cta">اطلب الآن 🛍️</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🔥 الرياض · توصيل سريع</div>
+  <h1>
+    مش مجرد برجر<br/>
+    <span class="highlight">دا تجربة</span>
+  </h1>
+  <p>لحم طازج مشوي يومياً، خبز مخبوز في الفرن، وصوصات سرية تفرق — كل بايتة بتحكي قصة.</p>
+  <div class="hero-btns">
+    <a href="#menu" class="btn-primary">🍔 شوف المنيو</a>
+    <a href="#order" class="btn-secondary">📍 وين إحنا</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">٢٠٠٠+</div><div class="stat-label">عميل راضي</div></div>
+    <div class="stat"><div class="stat-num">١٥+</div><div class="stat-label">صنف في المنيو</div></div>
+    <div class="stat"><div class="stat-num">٣٠ د</div><div class="stat-label">متوسط التوصيل</div></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="menu-wrap" id="menu">
+  <div class="section-label">القائمة</div>
+  <h2 class="section-title">كل صنف صنعناه بحب</h2>
+  <p class="section-sub">مكونات طازجة، طباخين محترفين، وكل وجبة بتطلع زي أول مرة.</p>
+
+  <div class="menu-tabs">
+    <button class="tab active">البرجر</button>
+    <button class="tab">الجانبيات</button>
+    <button class="tab">المشروبات</button>
+    <button class="tab">الديزرت</button>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-img">🍔</div>
+      <div class="menu-body">
+        <div class="menu-name">كاونتي كلاسيك</div>
+        <div class="menu-desc">١٨٠ جم لحم وجبي، جبنة شيدر، بصل كرامل، طماطم، خس طازج</div>
+        <div class="menu-footer">
+          <div class="menu-price">٣٢ <span>ريال</span></div>
+          <button class="add-btn">أضف للطلب</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🥩</div>
+      <div class="menu-body">
+        <div class="menu-name">سماش داكن</div>
+        <div class="menu-desc">سماش باتي مضغوط، صوص التريفل الأسود، موزاريلا مشوية، بيكل حار</div>
+        <div class="menu-footer">
+          <div class="menu-price">٤٢ <span>ريال</span></div>
+          <button class="add-btn">أضف للطلب</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🌶️</div>
+      <div class="menu-body">
+        <div class="menu-name">فاير كاونتي</div>
+        <div class="menu-desc">لحم حار بتوابل الكيبون، هالبينيو طازج، صوص الحرارة السري، بصل ناري</div>
+        <div class="menu-footer">
+          <div class="menu-price">٣٨ <span>ريال</span></div>
+          <button class="add-btn">أضف للطلب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-wrap" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="icon">👨‍🍳</div>
+      <div>منذ ٢٠٢١ · الرياض</div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">قصتنا</div>
+      <h2 class="section-title">من مطبخ صغير لأشهر برجر في الحي</h2>
+      <p class="section-sub">بدأنا بفكرة بسيطة: برجر يستاهل كل ريال. ثلاث سنين وآلاف الوجبات بعدين، كل يوم بنصحى نحمس أكثر إننا نديك تجربة مختلفة.</p>
+      <br/>
+      <ul class="about-features">
+        <li><div class="feature-dot"></div>لحم طازج يومي — بدون تجميد أبداً</li>
+        <li><div class="feature-dot"></div>خبز مخبوز في الفرن كل يوم الفجر</li>
+        <li><div class="feature-dot"></div>صوصات سرية من وصفات المطبخ الخاص</li>
+        <li><div class="feature-dot"></div>توصيل سريع وعبوات محكمة تحافظ على الحرارة</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-wrap" id="gallery">
+  <div class="section-label" style="text-align:center">معرض الصور</div>
+  <h2 class="section-title" style="text-align:center">بالصورة أحسن من ألف كلمة</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item big">🍔</div>
+    <div class="gallery-item">🥤</div>
+    <div class="gallery-item">🍟</div>
+    <div class="gallery-item">🌮</div>
+    <div class="gallery-item">🍩</div>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<div class="wa-wrap" id="order">
+  <div class="wa-inner">
+    <div class="wa-icon">💬</div>
+    <h2 class="section-title">اطلب الآن على الواتساب</h2>
+    <p class="section-sub">كلمنا وابعتلنا طلبك مباشرة — بنرد في دقايق ونوصلك في أقل وقت ممكن.</p>
+    <a href="https://wa.me/966500000000?text=أهلاً، عاوز أطلب من برجر كاونتي 🍔" class="wa-btn">
+      <span>📱</span> ابدأ طلبك الآن
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">برجر كاونتي</div>
+    <ul class="footer-links">
+      <li><a href="#menu">المنيو</a></li>
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#gallery">الصور</a></li>
+      <li><a href="https://instagram.com">انستجرام</a></li>
+      <li><a href="https://tiktok.com">تيك توك</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 برجر كاونتي · جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Smooth scroll for nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
